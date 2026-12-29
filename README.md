@@ -2,13 +2,13 @@
 
 <br />
 
-<img src="assets/gleam-logo.png" alt="GleamOS Logo" width="112" />
+<img src="assets/luno-mark.svg" alt="Luno OS logo" width="112" />
 
-# GleamOS
+# Luno OS
 
-### *One desktop. Every app. Any PC.*
+### *A beautiful desktop. Built for every PC.*
 
-A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie)** and **native Wayland** — engineered to revive 2 GB laptops from 2008 and fly on modern gaming rigs with **0 MB idle compatibility overhead**.
+Luno OS is a fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie)** and **native Wayland** — engineered to revive 2 GB laptops from 2008 and fly on modern gaming rigs with **0 MB idle compatibility overhead**.
 
 <br />
 
@@ -36,7 +36,7 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
   <tr>
     <td align="center">
       <strong>Support Gleam Studios &mdash; Keep GleamOS $0 Forever</strong><br />
-      <sub>GleamOS is 100% free &amp; open source with zero ads or paywalls. If it revived your old PC, you can optionally chip in via <b>Stripe (Apple Pay / Google Pay / Card)</b> to fund old test laptops &amp; faster updates:</sub>
+      <sub>Luno OS is intended to remain free &amp; open source with zero ads or paywalls. If it revived your old PC, you can optionally chip in via <b>Stripe (Apple Pay / Google Pay / Card)</b> to fund old test laptops &amp; faster updates:</sub>
       <br /><br />
       <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Donate-$5%20Coffee-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
       &nbsp;

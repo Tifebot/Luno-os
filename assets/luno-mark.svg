@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Luno OS</title>
+  <desc id="desc">A rounded blue and violet L monogram with an orbital ring.</desc>
+  <defs>
+    <linearGradient id="luno" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BDEBFF"/>
+      <stop offset=".48" stop-color="#278BFF"/>
+      <stop offset="1" stop-color="#793BFF"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A875FF"/>
+      <stop offset=".55" stop-color="#E5D8FF"/>
+      <stop offset="1" stop-color="#78C9FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#080D27"/>
+  <path d="M190 102c0-24 19-43 43-43s43 19 43 43v194c0 23 18 41 41 41h55c24 0 43 19 43 43s-19 43-43 43H274c-47 0-84-38-84-84V102Z" fill="url(#luno)"/>
+  <ellipse cx="257" cy="251" rx="183" ry="66" transform="rotate(-20 257 251)" fill="none" stroke="url(#orbit)" stroke-width="13"/>
+  <path d="M409 166l8 17 17 8-17 8-8 17-8-17-17-8 17-8 8-17Z" fill="#F3EFFF"/>
+</svg>
