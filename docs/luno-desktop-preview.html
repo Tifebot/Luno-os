@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<title>Luno OS — Desktop concept preview</title>
+<style>
+:root{color-scheme:dark;--text:#f7f9ff;--muted:#b8c3d9;--blue:#4f8cff;--purple:#8b5cf6;--glass:rgba(13,20,39,.76);--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b0f1a url('../assets/luno-wallpaper.svg') center/cover fixed no-repeat;color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.topbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(8,12,24,.68);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.2px}.brand img{width:20px;height:20px}.menu,.status{display:flex;gap:20px;color:#e6ebf7;font-size:12px}.status{gap:14px;color:#d6def0}
+.desktop{min-height:calc(100vh - 34px);padding:clamp(28px,7vh,72px) 6vw 110px;display:flex;align-items:flex-start;justify-content:center}
+.window{width:min(920px,94vw);min-height:510px;border:1px solid rgba(255,255,255,.24);border-radius:15px;background:rgba(13,19,35,.77);box-shadow:0 28px 90px rgba(0,0,0,.42);backdrop-filter:blur(28px);overflow:hidden;display:grid;grid-template-columns:220px 1fr}
+.titlebar{grid-column:1/-1;height:52px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line);font-weight:600}
+.lights{position:absolute;left:18px;display:flex;gap:8px}.light{width:11px;height:11px;border-radius:50%;background:#ff6259}.light:nth-child(2){background:#ffbd44}.light:nth-child(3){background:#28c840}
+.sidebar{padding:20px 13px;background:rgba(5,10,23,.27);border-right:1px solid var(--line)}.sidehead{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#9eabc5;margin:3px 10px 12px}.nav{padding:9px 11px;margin:3px 0;border-radius:8px;color:#d8e0f1}.nav.active{background:rgba(79,140,255,.2);color:white}.nav span{display:inline-block;width:23px;color:#b8c9ec}
+.content{padding:30px clamp(20px,4vw,42px)}.eyebrow{color:#a9bce5;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.content h1{font-size:28px;letter-spacing:-.8px;margin:7px 0 5px}.sub{color:var(--muted);margin:0 0 25px}
+.profile{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:12px;margin-bottom:20px}.avatar{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:700;font-size:18px}.profile strong{display:block}.profile small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:11px;padding:15px;min-height:104px}.tile .glyph{font-size:20px;margin-bottom:7px}.tile strong{display:block;font-size:13px}.tile small{color:var(--muted)}
+.dock-wrap{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}.dock{display:flex;gap:10px;padding:10px 13px;border:1px solid rgba(255,255,255,.26);border-radius:18px;background:rgba(12,18,34,.7);box-shadow:0 12px 38px rgba(0,0,0,.35);backdrop-filter:blur(24px);pointer-events:auto}.app{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,rgba(79,140,255,.85),rgba(139,92,246,.85));box-shadow:inset 0 1px rgba(255,255,255,.3)}.app:nth-child(2){background:linear-gradient(145deg,#f0a45e,#d45b7a)}.app:nth-child(3){background:linear-gradient(145deg,#55c7a5,#3686c9)}.app:nth-child(4){background:linear-gradient(145deg,#a58bf5,#5a68c8)}.app:nth-child(5){background:linear-gradient(145deg,#68768f,#36445e)}
+.note{position:fixed;right:18px;bottom:91px;max-width:270px;padding:10px 13px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(9,14,28,.68);backdrop-filter:blur(18px);color:#dce5f7;font-size:11px}
+@media(max-width:640px){.menu{display:none}.desktop{padding:24px 12px 110px}.window{grid-template-columns:1fr;min-height:0}.sidebar{display:none}.titlebar{grid-column:1}.content{padding:24px 18px 28px}.content h1{font-size:23px}.cards{grid-template-columns:1fr}.note{display:none}.status{gap:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="../assets/luno-moon-mark.svg" alt="">Luno</div>
+  <nav class="menu" aria-label="Concept menu"><span>Desktop</span><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></nav>
+  <div class="status"><span>◉ Wi-Fi</span><span>◖ Battery</span><span>Mon 9:41</span></div>
+</header>
+<main class="desktop">
+  <section class="window" aria-label="Illustrative Luno settings window">
+    <div class="titlebar"><div class="lights"><i class="light"></i><i class="light"></i><i class="light"></i></div>System Settings</div>
+    <aside class="sidebar">
+      <div class="sidehead">Personal</div>
+      <div class="nav active"><span>⌕</span>Search</div>
+      <div class="nav"><span>◉</span>Account</div>
+      <div class="sidehead" style="margin-top:22px">Connectivity</div>
+      <div class="nav"><span>⌁</span>Wi-Fi</div>
+      <div class="nav"><span>ᛒ</span>Bluetooth</div>
+      <div class="nav"><span>▤</span>Network</div>
+      <div class="sidehead" style="margin-top:22px">System</div>
+      <div class="nav"><span>▧</span>Appearance</div>
+      <div class="nav"><span>⌨</span>Keyboard</div>
+      <div class="nav"><span>◫</span>Displays</div>
+    </aside>
+    <div class="content">
+      <div class="eyebrow">Welcome to Luno</div>
+      <h1>Everything in its place.</h1>
+      <p class="sub">A calm, clear home for your desktop preferences.</p>
+      <div class="profile"><div class="avatar">L</div><div><strong>Your Luno desktop</strong><small>Personalise your experience</small></div></div>
+      <div class="cards">
+        <article class="tile"><div class="glyph">◐</div><strong>Appearance</strong><small>Choose a look that feels right.</small></article>
+        <article class="tile"><div class="glyph">⌁</div><strong>Network</strong><small>Manage Wi-Fi and connections.</small></article>
+        <article class="tile"><div class="glyph">⌨</div><strong>Keyboard</strong><small>Shortcuts and input preferences.</small></article>
+        <article class="tile"><div class="glyph">▣</div><strong>Displays</strong><small>Screen layout and brightness.</small></article>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="dock-wrap" aria-label="Illustrative dock"><div class="dock"><div class="app" title="Applications">◈</div><div class="app" title="Web">◉</div><div class="app" title="Files">▰</div><div class="app" title="Settings">⚙</div><div class="app" title="Terminal">›_</div></div></div>
+<aside class="note">Concept preview only — illustrative UI, not a screenshot or an active desktop theme.</aside>
+</body>
+</html>

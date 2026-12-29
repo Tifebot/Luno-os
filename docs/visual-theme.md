@@ -2,6 +2,8 @@
 
 **Status:** Design reference only. Not installed, enabled, or wired into the desktop.
 
+[Open the standalone desktop concept preview](luno-desktop-preview.html).
+
 This specification defines the intended Luno visual language while preserving the existing Gleam/Cutefish desktop implementation. It is not a GTK theme, Qt theme, shell extension, or configuration overlay.
 
 ## Design principles
@@ -36,7 +38,7 @@ This specification defines the intended Luno visual language while preserving th
 - Corners: consistent, moderately rounded geometry; avoid excessive pill-shaped controls.
 - Shadows: soft and low-opacity; never rely on shadow alone to communicate boundaries.
 - Icons: consistent stroke weight and simple silhouettes.
-- Motion: short, subtle transitions; provide no motion where the existing toolkit cannot support it accessibly.
+- Motion: short, subtle transitions; provide no motion where the existing toolkit cannot support them accessibly.
 
 ## Wallpaper variants
 - Dark: `assets/luno-wallpaper.svg`
