@@ -1,0 +1,11 @@
+[Unit]
+Description=Watch Applications folders for macOS .app & user apps (0 MB idle)
+
+[Path]
+PathChanged=/Applications
+PathChanged=%h/Applications
+PathChanged=%h/.darling/Applications
+MakeDirectory=true
+
+[Install]
+WantedBy=default.target

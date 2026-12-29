@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# cf-spotlight — Native Liquid-Glass Spotlight Search for GleamOS 1.2.3
+
+# shellcheck source=/usr/libexec/cutefish-compat/common.sh
+source /usr/libexec/cutefish-compat/common.sh
+cf_init_wayland_env
+
+# Toggle behavior: if Spotlight is already open, close it cleanly
+if pgrep -u "$UID" -x cf-spotlight-ui >/dev/null 2>&1; then
+    pkill -u "$UID" -x cf-spotlight-ui || true
+    exit 0
+fi
+
+exec /usr/libexec/cutefish-compat/cf-spotlight-ui "$@"
