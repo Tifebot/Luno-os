@@ -4,14 +4,14 @@
 
 Luno OS is a Debian 13 (Trixie)-based desktop project. Its initial codebase is a source snapshot of the Tifebot-maintained Gleam OS fork, with the Cutefish desktop stack and a collection of native utilities.
 
-This repository is now being adapted into Luno OS. The imported code is a development foundation, **not yet a validated Luno release**.
+This repository is being adapted into Luno OS through a conservative visual and user-facing rebrand. The existing system implementation is being preserved; this is a development foundation, **not yet a validated Luno release**.
 
 ## Project status
 
 - **Base:** Debian 13 (Trixie)
 - **Desktop foundation:** Cutefish components and Wayland-oriented utilities
 - **Language mix:** native C utilities, shell scripts, Python build and maintenance scripts, configuration and desktop assets
-- **Status:** active port and rebrand; build, installer, update and hardware validation remain separate milestones
+- **Status:** rebrand and documentation work; build, installer, update and hardware validation remain separate milestones
 
 ## Included components
 
@@ -25,7 +25,7 @@ The imported snapshot includes source and integration files for:
 - Hardware tuning, compatibility helpers and desktop integration
 - Build scripts, documentation, assets and system configuration
 
-The presence of source files does not mean every component is currently built, installed, connected to a live service, or verified to work. The Store's catalogue and package-source behaviour in particular must be audited before we describe it as a production-ready Luno app marketplace.
+The presence of source files does not mean every component is currently built, installed, connected to a live service, or verified to work. The existing components are being retained rather than rewritten as part of the rebrand.
 
 ## Repository map
 
@@ -49,12 +49,21 @@ make -C src
 
 This command is a build entry point, not a claim that the current source compiles successfully on every environment. The CI workflow currently runs repository-document checks and Python bytecode compilation; it does not yet perform a complete OS or ISO build.
 
-## Safety and migration policy
+## Rebrand scope and safety
 
-We are preserving the imported functionality while changing the product identity. Technical identifiers—binary names, service names, configuration directories, package names, D-Bus interfaces, boot hooks and updater paths—must not be renamed by blind text replacement. Each migration must update all callers and include checks for both the new and old paths where compatibility requires it.
+The goal is to retain the existing Gleam/Cutefish implementation and change only Luno's public-facing identity: product wording, logos, artwork, screenshots and documentation.
+
+To protect functionality, this rebrand does **not** rename or replace internal executable names, service names, configuration paths, package identifiers, D-Bus interfaces, boot hooks, updater components, installer logic or dependencies. Existing upstream identifiers may remain in the code where changing them could break system integration. No blind global text replacement is permitted.
 
 No generated ISO should be installed on a daily-use machine until its build, boot, installer, update and recovery paths have been tested in disposable environments.
 
-## Licensing and attribution
+## Original project credit and attribution
 
-Luno OS began as a snapshot of [Tifebot/gleam-os](https://github.com/Tifebot/gleam-os), derived from [Spidermonkey1234/gleam-os](https://github.com/Spidermonkey1234/gleam-os). See [LUNO_FORK_NOTES.md](LUNO_FORK_NOTES.md) and [LICENSE](LICENSE). Preserve upstream copyright notices and review third-party assets and dependencies under their own licenses.
+Luno OS is a downstream rebrand and is not the original creator of the system it is based on.
+
+- **Original project:** [Gleam OS / GleamOS by Gleam Studios](https://github.com/Spidermonkey1234/gleam-os)
+- **Original upstream repository and account:** [Spidermonkey1234/gleam-os](https://github.com/Spidermonkey1234/gleam-os)
+- **Intermediate fork used for the Luno snapshot:** [Tifebot/gleam-os](https://github.com/Tifebot/gleam-os)
+- **Imported source commit:** `e60b2149698d032547bd37c8c8ea71458a58a382`
+
+Credit for the original Gleam OS project belongs to its original creator and upstream project, not to Luno. Tifebot is credited for the intermediate fork from which this snapshot was taken. See [LUNO_FORK_NOTES.md](LUNO_FORK_NOTES.md) and [LICENSE](LICENSE). Original copyright and license notices must remain with the code. Third-party assets and dependencies retain their own licensing terms.
