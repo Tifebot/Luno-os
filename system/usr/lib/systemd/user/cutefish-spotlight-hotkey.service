@@ -1,0 +1,13 @@
+[Unit]
+Description=Luno global shortcuts and Spotlight daemon
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/cutefish-compat/gleamd
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
