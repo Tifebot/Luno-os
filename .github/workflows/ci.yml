@@ -18,7 +18,7 @@ jobs:
   repository-checks:
     name: Repository foundation checks
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -33,3 +33,33 @@ jobs:
 
       - name: Compile Python sources
         run: python -m compileall -q scripts
+
+  native-build:
+    name: Build all native desktop utilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Debian-compatible build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            pkg-config \
+            libgtk-3-dev \
+            libglib2.0-dev \
+            libwayland-dev \
+            libwayland-bin \
+            wayland-protocols \
+            libegl-dev \
+            libgles-dev \
+            libmpv-dev
+
+      - name: Compile and link all native utilities
+        run: make -C src check
+
+      - name: Clean generated build outputs
+        if: always()
+        run: make -C src clean
