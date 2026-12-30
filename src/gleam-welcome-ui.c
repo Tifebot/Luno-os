@@ -1,6 +1,6 @@
 /*
  * gleam-welcome-ui.c
- * First-Boot Onboarding & Quick Setup for GleamOS 1.2.3.
+ * First-Boot Onboarding & Quick Setup for Luno OS 1.2.3.
  * - Dynamic version from /etc/gleam/version & dynamic wallpaper count
  * - Solid #FFFFFF Light Mode / #1B1E26 Dark Mode with instant live CSS reload
  * - In-process GDBus appearance control + safe g_spawn_async argv launches
@@ -278,7 +278,7 @@ int main(int argc, char **argv) {
     read_gleam_version(ver, sizeof(ver));
 
     ui.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(ui.window), "Welcome to GleamOS");
+    gtk_window_set_title(GTK_WINDOW(ui.window), "Welcome to Luno OS");
     gtk_window_set_default_size(GTK_WINDOW(ui.window), 650, 590);
     gtk_window_set_position(GTK_WINDOW(ui.window), GTK_WIN_POS_CENTER);
     g_signal_connect(ui.window, "delete-event", G_CALLBACK(on_delete), &ui);
@@ -304,7 +304,7 @@ int main(int argc, char **argv) {
     }
     GtkWidget *htxt = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
     char hero_title[128];
-    snprintf(hero_title, sizeof(hero_title), "Welcome to GleamOS %s", ver);
+    snprintf(hero_title, sizeof(hero_title), "Welcome to Luno OS %s", ver);
     GtkWidget *title = gtk_label_new(hero_title);
     gtk_style_context_add_class(gtk_widget_get_style_context(title), "title-xl");
     gtk_label_set_xalign(GTK_LABEL(title), 0.0);
@@ -380,14 +380,14 @@ int main(int argc, char **argv) {
     gtk_box_pack_start(GTK_BOX(root), grid, FALSE, FALSE, 0);
 
     /* 3. Built-in Tools */
-    GtkWidget *thdr = gtk_label_new("3. Explore Built-In GleamOS Tools");
+    GtkWidget *thdr = gtk_label_new("3. Explore Built-In Luno OS Tools");
     gtk_style_context_add_class(gtk_widget_get_style_context(thdr), "section-hdr");
     gtk_label_set_xalign(GTK_LABEL(thdr), 0.0);
     gtk_box_pack_start(GTK_BOX(root), thdr, FALSE, FALSE, 0);
 
     GtkWidget *trow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     const char *tools[4][2] = {
-        { "Gleam Store",      "/usr/bin/gleam-store" },
+        { "Luno Store",      "/usr/bin/gleam-store" },
         { "Web Apps",         "/usr/bin/gleam-webapps" },
         { "System Updates",   "/usr/bin/gleam-update" },
         { "RAM Flex Card",    "/usr/bin/gleam-bench" }
@@ -413,7 +413,7 @@ int main(int argc, char **argv) {
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(ui.startup_chk), load_keep_startup_flag());
     gtk_box_pack_start(GTK_BOX(ftr), ui.startup_chk, FALSE, FALSE, 0);
 
-    GtkWidget *done_btn = gtk_button_new_with_label("Start Using GleamOS");
+    GtkWidget *done_btn = gtk_button_new_with_label("Start Using Luno OS");
     gtk_style_context_add_class(gtk_widget_get_style_context(done_btn), "pill-btn");
     g_signal_connect(done_btn, "clicked", G_CALLBACK(on_finish), &ui);
     gtk_box_pack_end(GTK_BOX(ftr), done_btn, FALSE, FALSE, 0);
