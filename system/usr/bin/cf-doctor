@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-doctor — Self-Healing Hardware, Audio, Chromebook, USB NTFS, Wi-Fi, GPU & Performance Doctor (GleamOS 1.2.3)
+# cf-doctor — Self-Healing Hardware, Audio, Chromebook, USB NTFS, Wi-Fi, GPU & Performance Doctor (Luno OS 1.2.3)
 export PATH="/usr/sbin:/sbin:/usr/bin:/bin:${PATH:-}"
 
 MODE="${1:-check}"
 GVER=$(tr -d ' \r\n' < /etc/gleam/version 2>/dev/null || echo "1.2.3")
 
-echo "=== GleamOS ${GVER} Self-Healing System Doctor ==="
+echo "=== Luno OS ${GVER} Self-Healing System Doctor ==="
 
 if [[ "$MODE" == "--fix" || "$MODE" == "--chromebook-audio" || "$MODE" == "--fix-drives" ]]; then
     sudo -v
@@ -36,7 +36,7 @@ if printf '%s' "$GPU_LINE" | grep -qi nvidia; then
         if [[ "$MODE" == "--fix" && ! -d /run/live/medium ]]; then
             /usr/bin/gleam-gpu install || true
         else
-            echo "  Tip: After installing GleamOS to disk, run 'gleam gpu install' for smart NVIDIA driver setup."
+            echo "  Tip: After installing Luno OS to disk, run 'gleam gpu install' for smart NVIDIA driver setup."
         fi
     fi
 fi

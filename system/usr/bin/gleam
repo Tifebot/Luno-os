@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# gleam — Unified CLI for GleamOS ("One desktop. Every app.")
+# gleam — Unified CLI for Luno OS ("One desktop. Every app.")
 GVER=$(tr -d ' \r\n' < /etc/gleam/version 2>/dev/null || echo "1.2.3")
 
 usage() {
     cat <<EOF
-GleamOS ${GVER} — Unified Command-Line Interface
+Luno OS ${GVER} — Unified Command-Line Interface
 
 Usage:
   gleam status                          Show universal app runtime status & RAM usage
@@ -23,8 +23,8 @@ Usage:
   gleam webapps                         Turn any website into a standalone Dock app (0 MB idle)
   gleam welcome                         Open First-Boot Welcome & Starter Packs
   gleam doctor [--fix]                  Self-healing hardware, audio, Wi-Fi, GPU & ZRAM doctor
-  gleam spotlight                       Open native liquid-glass Gleam Search (Win / Alt+Space)
-  gleam store                           Open Gleam Store (Flathub & APT apps)
+  gleam spotlight                       Open native liquid-glass Luno Search (Win / Alt+Space)
+  gleam store                           Open Luno Store (Flathub & APT apps)
   gleam update [check|apply|rollback]   1-click signed OTA updates with rollback snapshots
   gleam lite [on|off|toggle|status]     Toggle Lite / Max-FPS Mode (old PCs & gaming)
   gleam glass                           Open Advanced Liquid Glass & Dock Settings
@@ -38,7 +38,7 @@ Usage:
   gleam vm-tools                        Install VirtualBox Guest Additions / VM headers
   gleam osk                             Toggle native Wayland On-Screen Touch Keyboard
   gleam bug                             1-click Bug Reporter (copies diagnostics + opens GitHub Issue)
-  gleam boot-win                        One-shot reboot into Windows (returns to GleamOS next boot)
+  gleam boot-win                        One-shot reboot into Windows (returns to Luno OS next boot)
 EOF
 }
 

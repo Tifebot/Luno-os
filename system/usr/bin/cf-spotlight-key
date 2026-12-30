@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-spotlight-key — Customize the global hotkey for GleamOS Spotlight Search
+# cf-spotlight-key — Customize the global hotkey for Luno OS Spotlight Search
 
 # shellcheck source=/usr/libexec/cutefish-compat/common.sh
 source /usr/libexec/cutefish-compat/common.sh

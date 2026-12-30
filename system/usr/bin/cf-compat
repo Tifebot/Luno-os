@@ -7,7 +7,7 @@ cf_init_wayland_env
 
 usage() {
     cat <<'EOF'
-# cf-compat — GleamOS Universal App & File Compatibility Layer
+# cf-compat — Luno OS Universal App & File Compatibility Layer
 
 Usage:
   cf-compat status                          Show runtime status and active RAM usage
@@ -24,7 +24,7 @@ EOF
 cmd_status() {
     local gver
     gver=$(tr -d ' \r\n' < /etc/gleam/version 2>/dev/null || echo "1.2.3")
-    echo "GleamOS ${gver} — Universal App Compatibility Status"
+    echo "Luno OS ${gver} — Universal App Compatibility Status"
     echo "--------------------------------------------------"
 
     local fp_state="not installed"
@@ -112,7 +112,7 @@ cmd_run() {
 
     case "$lower" in
         appstream:*|*.appimage|*.flatpakref|*.flatpak|*.deb|*.rpm|*.sh|*.run|*.bin|*.jar)
-            cf_notify "GleamOS" "Opening $(basename -- "${target#appstream:}")..."
+            cf_notify "Luno OS" "Opening $(basename -- "${target#appstream:}")..."
             exec "$CF_LIBEXEC/handle-linux.sh" "$target" "$@"
             ;;
         *.exe|*.msi|*.bat|*.cmd|*.lnk)
@@ -186,7 +186,7 @@ cmd_stop() {
 
 cmd_clean() {
     rm -rf "${CF_CACHE_DIR:?}/extract" "${CF_CACHE_DIR:?}/tmp"
-    echo "Cleaned GleamOS compatibility temporary caches."
+    echo "Cleaned Luno OS compatibility temporary caches."
 }
 
 case "${1:-}" in
