@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Appearance
+Comment=Customize desktop effects and appearance
+Exec=/usr/bin/gleam-glass
+Icon=preferences-desktop-theme
+Terminal=false
+StartupNotify=true
+Categories=Settings;DesktopSettings;
