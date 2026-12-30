@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Store
+Comment=Discover and install applications
+Exec=/usr/bin/gleam-store
+Icon=system-software-install
+Terminal=false
+StartupNotify=true
+Categories=System;PackageManager;
