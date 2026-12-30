@@ -1,5 +1,5 @@
 /*
- * gleam-glass-ui.c — GleamOS 1.2.3 Advanced Liquid Glass & Appearance Settings
+ * gleam-glass-ui.c — Luno OS 1.2.3 Advanced Liquid Glass & Appearance Settings
  * Fixes in 1.2.3:
  *   - Eliminates Issue #18 magnification slider freeze: debounces dock sliders (120ms) and uses
  *     in-process async GDBus + atomic GKeyFile (ZERO synchronous system()/sed per tick!)
@@ -697,7 +697,7 @@ int main(int argc, char **argv) {
 
     GtkWidget *ftr = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     gtk_style_context_add_class(gtk_widget_get_style_context(ftr), "footer-bar");
-    ui.status_lbl = gtk_label_new("Changes apply live to GleamOS desktop.");
+    ui.status_lbl = gtk_label_new("Changes apply live to Luno OS desktop.");
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.status_lbl), "muted-text");
     gtk_label_set_xalign(GTK_LABEL(ui.status_lbl), 0.0);
     gtk_box_pack_start(GTK_BOX(ftr), ui.status_lbl, TRUE, TRUE, 0);
