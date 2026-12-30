@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+
+cat > /usr/lib/os-release <<'EOF'
+NAME="Luno OS"
+PRETTY_NAME="Luno OS 0.1.0-dev"
+VERSION="0.1.0-dev (Debian 13 Trixie)"
+VERSION_ID="0.1.0-dev"
+VERSION_CODENAME=trixie
+ID=cutefish
+ID_LIKE=debian
+HOME_URL="https://github.com/Tifebot/Luno-os"
+SUPPORT_URL="https://github.com/Tifebot/Luno-os/issues"
+BUG_REPORT_URL="https://github.com/Tifebot/Luno-os/issues"
+LOGO=luno
+ANSI_COLOR="0;34"
+EOF
+ln -sf ../usr/lib/os-release /etc/os-release
+printf 'Luno OS 0.1.0-dev\\n \\l\n' > /etc/issue
+printf 'luno\n' > /etc/hostname
+
+# Replace the upstream splash artwork with the Luno artwork staged at build time.
+if [ -f /usr/share/gleam/gleam-logo.png ] && [ -d /usr/share/plymouth/themes/cutefish-logo ]; then
+    cp -f /usr/share/gleam/gleam-logo.png /usr/share/plymouth/themes/cutefish-logo/logo.png
+fi
+if [ -f /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth ]; then
+    sed -i 's/^title=.*/title=Luno OS/' /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth
+fi
+
+# Keep the inherited installer implementation, but show the Luno product name.
+if [ -f /usr/share/applications/cutefish-installer.desktop ]; then
+    sed -i \
+        -e 's/^Name=.*/Name=Install Luno OS/' \
+        -e 's/^Comment=.*/Comment=Install Luno OS on this computer/' \
+        -e 's/^Icon=.*/Icon=luno/' \
+        /usr/share/applications/cutefish-installer.desktop
+fi
