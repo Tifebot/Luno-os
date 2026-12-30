@@ -1,5 +1,5 @@
 /*
- * gleam-update-ui.c — GleamOS 1.2.3 Signed OTA Updater & Rollback Manager
+ * gleam-update-ui.c — Luno OS 1.2.3 Signed OTA Updater & Rollback Manager
  * Fixes in 1.2.3:
  *   - Defaults "Also update Debian & Flathub apps" to OFF so upstream Cutefish/APT churn never breaks OS
  *   - Uses dedicated /usr/share/gleam/gleam-logo.png (never shows Cutefish fish logo! Issue #19)
@@ -159,7 +159,7 @@ static void on_check_done(GObject *src, GAsyncResult *res, gpointer user_data) {
         if (p1 && p2) {
             *p1 = '\0'; *p2 = '\0';
             char stxt[256];
-            snprintf(stxt, sizeof(stxt), "GleamOS %s is ready to install", p1 + 1);
+            snprintf(stxt, sizeof(stxt), "Luno OS %s is ready to install", p1 + 1);
             gtk_label_set_text(GTK_LABEL(ui->status_label), stxt);
             char *safe_notes = g_utf8_make_valid(p2 + 1, -1);
             gtk_label_set_text(GTK_LABEL(ui->notes_label), safe_notes);
@@ -169,7 +169,7 @@ static void on_check_done(GObject *src, GAsyncResult *res, gpointer user_data) {
     } else if (strncmp(out, "UPTODATE|", 9) == 0) {
         gtk_label_set_text(GTK_LABEL(ui->status_label), "You're up to date");
         gtk_label_set_text(GTK_LABEL(ui->notes_label),
-            "GleamOS, 4K wallpapers, native apps, and signed security patches are all current. Pre-update rollback snapshots are created automatically.");
+            "Luno OS, 4K wallpapers, native apps, and signed security patches are all current. Pre-update rollback snapshots are created automatically.");
         gtk_widget_set_sensitive(ui->install_btn, FALSE);
     } else if (strncmp(out, "OFFLINE|", 8) == 0) {
         gtk_label_set_text(GTK_LABEL(ui->status_label), "Could not reach update source");
@@ -196,7 +196,7 @@ static void run_check_async(UpdaterUI *ui) {
     char cur[64];
     read_file_trim("/etc/gleam/version", cur, sizeof(cur), "1.2.3");
     char vtxt[128];
-    snprintf(vtxt, sizeof(vtxt), "GleamOS %s", cur);
+    snprintf(vtxt, sizeof(vtxt), "Luno OS %s", cur);
     gtk_label_set_text(GTK_LABEL(ui->ver_label), vtxt);
     refresh_rollback_btn(ui);
 
@@ -275,17 +275,17 @@ static void on_rollback_clicked(GtkButton *btn, gpointer user_data) {
         GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
         GTK_MESSAGE_QUESTION,
         GTK_BUTTONS_YES_NO,
-        "Restore previous GleamOS update snapshot?"
+        "Restore previous Luno OS update snapshot?"
     );
     gtk_message_dialog_format_secondary_text(
         GTK_MESSAGE_DIALOG(dlg),
-        "Your personal files, browser data, and installed apps stay untouched. Only GleamOS system files are restored."
+        "Your personal files, browser data, and installed apps stay untouched. Only Luno OS system files are restored."
     );
     int resp = gtk_dialog_run(GTK_DIALOG(dlg));
     gtk_widget_destroy(dlg);
     if (resp == GTK_RESPONSE_YES) {
         const char *argv[] = { "/usr/bin/gleam-update", "rollback", NULL };
-        launch_update_argv(ui, argv, "Restoring previous GleamOS snapshot...");
+        launch_update_argv(ui, argv, "Restoring previous Luno OS snapshot...");
     }
 }
 
@@ -294,7 +294,7 @@ static void on_file_clicked(GtkButton *btn, gpointer user_data) {
     UpdaterUI *ui = (UpdaterUI *)user_data;
     if (ui->busy) return;
     GtkWidget *dlg = gtk_file_chooser_dialog_new(
-        "Install GleamOS Update File",
+        "Install Luno OS Update File",
         GTK_WINDOW(ui->window),
         GTK_FILE_CHOOSER_ACTION_OPEN,
         "_Cancel", GTK_RESPONSE_CANCEL,
@@ -302,7 +302,7 @@ static void on_file_clicked(GtkButton *btn, gpointer user_data) {
         NULL
     );
     GtkFileFilter *flt = gtk_file_filter_new();
-    gtk_file_filter_set_name(flt, "GleamOS Updates (*.gleamupdate, *.tar.gz)");
+    gtk_file_filter_set_name(flt, "Luno OS Updates (*.gleamupdate, *.tar.gz)");
     gtk_file_filter_add_pattern(flt, "*.gleamupdate");
     gtk_file_filter_add_pattern(flt, "*.tar.gz");
     gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dlg), flt);
@@ -424,7 +424,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     ui.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(ui.window), "GleamOS Update");
+    gtk_window_set_title(GTK_WINDOW(ui.window), "Luno OS Update");
     gtk_window_set_default_size(GTK_WINDOW(ui.window), 520, 390);
     gtk_window_set_resizable(GTK_WINDOW(ui.window), FALSE);
     g_signal_connect(ui.window, "destroy", G_CALLBACK(on_destroy), &ui);
@@ -437,7 +437,7 @@ int main(int argc, char **argv) {
     gtk_container_set_border_width(GTK_CONTAINER(root), 22);
     gtk_container_add(GTK_CONTAINER(ui.window), root);
 
-    /* Dedicated GleamOS logo (never reverts to Cutefish fish!) */
+    /* Dedicated Luno OS logo (never reverts to Cutefish fish!) */
     GtkWidget *hdr = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 14);
     const char *logo_path = access("/usr/share/gleam/gleam-logo.png", R_OK) == 0
         ? "/usr/share/gleam/gleam-logo.png"
@@ -450,7 +450,7 @@ int main(int argc, char **argv) {
     GtkWidget *htxt = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
     char cur[64], vtxt[128];
     read_file_trim("/etc/gleam/version", cur, sizeof(cur), "1.2.3");
-    snprintf(vtxt, sizeof(vtxt), "GleamOS %s", cur);
+    snprintf(vtxt, sizeof(vtxt), "Luno OS %s", cur);
     ui.ver_label = gtk_label_new(vtxt);
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.ver_label), "title-lg");
     gtk_label_set_xalign(GTK_LABEL(ui.ver_label), 0.0);
