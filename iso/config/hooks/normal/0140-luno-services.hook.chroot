@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+# These units are part of the imported Gleam/Cutefish desktop feature set.
+# Keep their original service identifiers for compatibility.
+systemctl enable gleam-hw-tune.service
+systemctl --global enable \
+    cutefish-spotlight-hotkey.service \
+    cutefish-compat-reaper.timer \
+    gleam-update-notify.timer \
+    gleam-apps-sync.path
+systemctl --global disable gleam-clipboard.service 2>/dev/null || true
