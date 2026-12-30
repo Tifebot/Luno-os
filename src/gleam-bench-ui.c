@@ -1,6 +1,6 @@
 /*
  * gleam-bench-ui.c
- * Live System Flex & Health Card for GleamOS 1.2.3 (Win+B / gleam bench).
+ * Live System Flex & Health Card for Luno OS 1.2.3 (Win+B / gleam bench).
  * - Direct /proc & /etc file reads (0 unnecessary shell spawns)
  * - Displays REAL live RAM usage vs Windows 11 (4,000 MB baseline) with Cairo bars
  * - Accurate compat RAM measurement (Wine, .exe, Waydroid/LXC, Darling)
@@ -336,7 +336,7 @@ static void refresh_display(BenchUI *ui) {
     collect_metrics(ui);
     char buf[256];
 
-    snprintf(buf, sizeof(buf), "GleamOS %s  •  Live System Flex Card", ui->version);
+    snprintf(buf, sizeof(buf), "Luno OS %s  •  Live System Flex Card", ui->version);
     gtk_label_set_text(GTK_LABEL(ui->ver_lbl), buf);
 
     snprintf(buf, sizeof(buf), "Live RAM: %ld MB / %ld MB  (Windows 11 idle baseline: ~4,000 MB)", ui->ram_used_mb, ui->ram_total_mb);
@@ -388,7 +388,7 @@ static void on_copy_flex(GtkButton *b, gpointer d) {
     BenchUI *ui = (BenchUI *)d;
     char text[1024];
     snprintf(text, sizeof(text),
-             "GleamOS %s Live Specs\n"
+             "Luno OS %s Live Specs\n"
              "- RAM Used: %ld MB / %ld MB (vs ~4,000 MB on Windows 11)\n"
              "- ZRAM (zstd): %ld MB compressed swap\n"
              "- Boot Time: %s | Tier: %s\n"
@@ -413,7 +413,7 @@ static void on_copy_flex(GtkButton *b, gpointer d) {
         }
     }
 
-    gtk_label_set_text(GTK_LABEL(ui->status_lbl), "Copied GleamOS flex stats to clipboard!");
+    gtk_label_set_text(GTK_LABEL(ui->status_lbl), "Copied Luno OS flex stats to clipboard!");
 }
 
 static void on_toggle_lite(GtkButton *b, gpointer d) {
@@ -433,7 +433,7 @@ static void on_doctor_fix(GtkButton *b, gpointer d) {
         NULL
     };
     g_spawn_async(NULL, (gchar **)argv, NULL, G_SPAWN_DEFAULT, NULL, NULL, NULL, NULL);
-    gtk_label_set_text(GTK_LABEL(ui->status_lbl), "Launched Gleam Doctor auto-repair.");
+    gtk_label_set_text(GTK_LABEL(ui->status_lbl), "Launched Luno Doctor auto-repair.");
 }
 
 int main(int argc, char **argv) {
@@ -480,7 +480,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     ui.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(ui.window), "GleamOS Flex & Health");
+    gtk_window_set_title(GTK_WINDOW(ui.window), "Luno OS Flex & Health");
     gtk_window_set_default_size(GTK_WINDOW(ui.window), 560, 520);
     gtk_window_set_position(GTK_WINDOW(ui.window), GTK_WIN_POS_CENTER);
     g_signal_connect(ui.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -493,7 +493,7 @@ int main(int argc, char **argv) {
     gtk_container_set_border_width(GTK_CONTAINER(root), 20);
     gtk_container_add(GTK_CONTAINER(ui.window), root);
 
-    ui.ver_lbl = gtk_label_new("GleamOS");
+    ui.ver_lbl = gtk_label_new("Luno OS");
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.ver_lbl), "title-lg");
     gtk_label_set_xalign(GTK_LABEL(ui.ver_lbl), 0.0);
     gtk_box_pack_start(GTK_BOX(root), ui.ver_lbl, FALSE, FALSE, 0);
@@ -509,7 +509,7 @@ int main(int argc, char **argv) {
     ui.bar_area = gtk_drawing_area_new();
     gtk_widget_set_size_request(ui.bar_area, -1, 52);
     g_signal_connect(ui.bar_area, "draw", G_CALLBACK(on_bar_draw), &ui);
-    GtkWidget *legend = gtk_label_new("Top bar: GleamOS Live RAM  •  Bottom bar: Windows 11 Idle (~4,000 MB)");
+    GtkWidget *legend = gtk_label_new("Top bar: Luno OS Live RAM  •  Bottom bar: Windows 11 Idle (~4,000 MB)");
     gtk_style_context_add_class(gtk_widget_get_style_context(legend), "muted-text");
     gtk_label_set_xalign(GTK_LABEL(legend), 0.0);
     gtk_box_pack_start(GTK_BOX(ram_card), ui.savings_lbl, FALSE, FALSE, 0);
