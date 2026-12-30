@@ -78,7 +78,10 @@ jobs:
                 minisign \
                 devscripts \
                 equivs \
-                fakeroot
+                fakeroot \
+                xz-utils \
+                python3 \
+                file
               bash ./build.sh "$NAME"
               bash ../scripts/verify-iso.sh "$NAME.iso"
               sha256sum "$NAME.iso" | tee "$NAME.iso.sha256"
