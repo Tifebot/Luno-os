@@ -1,5 +1,5 @@
 /*
- * cf-spotlight-ui.c — GleamOS 1.2.3 Native Liquid-Glass Spotlight Search
+ * cf-spotlight-ui.c — Luno OS 1.2.3 Native Liquid-Glass Spotlight Search
  * Fixes in 1.2.3:
  *   - Pure-C recursive-descent math calculator (0 subprocesses, 0 injection, instant results!)
  *   - Working clipboard copy via GTK clipboard + direct wl-copy stdin pipe (zero shell!)
@@ -759,7 +759,7 @@ int main(int argc, char **argv) {
     gtk_box_pack_start(GTK_BOX(search_row), search_icon, FALSE, FALSE, 0);
 
     g_entry = gtk_entry_new();
-    gtk_entry_set_placeholder_text(GTK_ENTRY(g_entry), "Gleam Search & Calculator...");
+    gtk_entry_set_placeholder_text(GTK_ENTRY(g_entry), "Luno Search & Calculator...");
     gtk_entry_set_has_frame(GTK_ENTRY(g_entry), FALSE);
     gtk_style_context_add_class(gtk_widget_get_style_context(g_entry), "spotlight-entry");
     gtk_box_pack_start(GTK_BOX(search_row), g_entry, TRUE, TRUE, 0);
