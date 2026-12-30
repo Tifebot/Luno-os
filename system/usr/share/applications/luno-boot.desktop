@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Boot Manager
+Comment=Manage boot and dual-boot options
+Exec=/usr/bin/gleam-boot
+Icon=system-reboot
+Terminal=false
+StartupNotify=true
+Categories=System;
