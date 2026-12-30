@@ -33,6 +33,11 @@ clone_at "cutefishos/video-player" "6d8b46a1bec13b392584b0db9b8c60d63993ed67" "$
 # The toolkit source vendors Skia through this pinned fetch script.
 bash "$WORK/cutefish-toolkit/scripts/fetch-skia.sh"
 
+# Fetch the exact Zig release pinned by the packaging repo. Its SHA-256 and
+# minisign signature are checked before it is used to build libghostty-vt.
+ZIG_BIN="$(bash "$WORK/packaging/debian/cutefish-ghostty-vt/fetch-zig.sh" "$WORK/zig")"
+export PATH="$ZIG_BIN:$PATH"
+
 # Build in the original upstream packaging environment and install build-time
 # dependencies in topological order. This also builds the terminal's pinned
 # cutefish-ghostty-vt development dependency from its verified upstream tarball.
