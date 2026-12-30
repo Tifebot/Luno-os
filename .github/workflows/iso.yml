@@ -1,0 +1,91 @@
+name: Luno ISO Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "iso/**"
+      - "system/**"
+      - "src/**"
+      - "protocols/**"
+      - "assets/**"
+      - "scripts/verify-iso.sh"
+      - ".github/workflows/iso.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "iso/**"
+      - "system/**"
+      - "src/**"
+      - "protocols/**"
+      - "assets/**"
+      - "scripts/verify-iso.sh"
+      - ".github/workflows/iso.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: luno-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-amd64:
+    name: Build Debian 13 amd64 installer ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          df -h /
+
+      - name: Check out Luno source
+        uses: actions/checkout@v4
+
+      - name: Build ISO in a clean Debian 13 container
+        env:
+          NAME: luno-os-0.1.0-dev-amd64
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD:/work" \
+            -w /work/iso \
+            -e NAME \
+            debian:trixie \
+            bash -euxo pipefail -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                apt-utils \
+                ca-certificates \
+                live-build \
+                build-essential \
+                pkg-config \
+                libgtk-3-dev \
+                libglib2.0-dev \
+                libwayland-dev \
+                libwayland-bin \
+                wayland-protocols \
+                libegl-dev \
+                libgles-dev \
+                libmpv-dev \
+                librsvg2-bin \
+                xorriso
+              bash ./build.sh "$NAME"
+              bash ../scripts/verify-iso.sh "$NAME.iso"
+              sha256sum "$NAME.iso" | tee "$NAME.iso.sha256"
+              ls -lh "$NAME.iso" "$NAME.iso.sha256" "$NAME.packages"
+            '
+          sudo chown -R "$(id -u):$(id -g)" iso
+
+      - name: Publish ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: luno-os-0.1.0-dev-amd64
+          path: |
+            iso/luno-os-0.1.0-dev-amd64.iso
+            iso/luno-os-0.1.0-dev-amd64.iso.sha256
+            iso/luno-os-0.1.0-dev-amd64.packages
+          if-no-files-found: error
+          retention-days: 7
