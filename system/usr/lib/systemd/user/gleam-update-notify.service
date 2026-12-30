@@ -1,0 +1,6 @@
+[Unit]
+Description=Check for Luno system updates
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/cutefish-compat/gleam-update-notify.sh
