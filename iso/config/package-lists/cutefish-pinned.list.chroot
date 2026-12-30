@@ -1,4 +1,6 @@
 # Exact versions from the published 2026-12-27 Debian 13 amd64 ISO package manifest.
+# The three packages rebuilt locally are deliberately omitted here: their .deb
+# files are staged in config/packages.chroot before live-build installs package lists.
 # The compositor and toolkit hashes match protocols/README.md.
 cutefish-calculator=1.0~git20261217075028.64108a8-1+ci20261227174230
 cutefish-calendar=1.0~git20261222143302.8a61133-1+ci20261227174230
@@ -19,8 +21,5 @@ cutefish-qt-plugins=1.0~git20261210154534.cd204c6-1+ci20261224131713
 cutefish-release=1.0+git20261227174152.4cbd294+ci20261227174230
 cutefish-settings=1.0~git20261227180457.af7816e-1+ci20261227215737
 cutefish-system-monitor=1.0~git20261220094719.30991b8-1+ci20261227174230
-cutefish-terminal=1.0~git20261227150018.263de86-1+ci20261227215737
 cutefish-text-editor=1.0~git20261221114139.8761b5b-1+ci20261227174230
-cutefish-toolkit=1.0~git20261227104552.6c8e76b-1+ci20261227215737
-cutefish-video-player=1.0~git20261221114139.6d8b46a-1+ci20261227215737
 cutefish-wallpapers=1.0~git20261113042320.d0e37fb-1+ci20261224131713
