@@ -23,6 +23,7 @@ on:
       - "protocols/**"
       - "assets/**"
       - "scripts/verify-iso.sh"
+      - "scripts/build-cutefish-packages.sh"
       - ".github/workflows/iso.yml"
   workflow_dispatch:
 
@@ -31,7 +32,7 @@ permissions:
 
 concurrency:
   group: luno-iso-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-amd64:
