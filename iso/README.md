@@ -13,8 +13,9 @@ https://download.cutefish.org/iso/nightly/cutefish-1.0-nightly-20261227-2226-amd
 
 That manifest records compositor source revision `1140e12` and toolkit
 revision `6c8e76b`. These match the upstream Cutefish protocol definitions
-recovered into Luno's `protocols/` directory. The APT archive signing key and
-source list are reproduced from `cutefishos/packaging`.
+recovered into Luno's `protocols/` directory. The APT archive signing key, source list, live hooks and base package lists are
+reproduced from `cutefishos/packaging` commit
+`4cbd29415a72fbdfaabe0d8644bee122be845544` (2026-12-27).
 
 Cutefish component names remain internal dependencies; Luno's release identity
 is applied after package installation.
