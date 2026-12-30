@@ -1,39 +1,48 @@
-# ISO build infrastructure gap analysis
+# ISO build recovery and status
 
 **Audit date:** 2026-12-30  
 **Target:** Luno OS, Debian 13 (Trixie), amd64  
-**Source baseline:** Gleam OS snapshot `e60b2149698d032547bd37c8c8ea71458a58a382`
+**Imported source baseline:** Gleam OS snapshot `e60b2149698d032547bd37c8c8ea71458a58a382`
 
-## Executive finding
+## What was recovered
 
-The public Gleam source snapshot imported into Luno does not contain a complete ISO build configuration. The same is true of the public upstream repository tree and its published `v1.2.8` source tree checked during this audit. Therefore, there are no original `iso/config` files available in those public trees to copy back into Luno.
+The imported Gleam source tree did not contain its original `iso/config` directory or an ISO workflow. A separate public Cutefish packaging repository and the published Debian 13 Cutefish ISO package manifest provided a verifiable build baseline.
 
-The published Gleam ISO is a release artifact, not a substitute for its reproducible build inputs. It must not be unpacked and treated as a trusted source tree for Luno.
+- The three required Wayland protocol XML files are now in `protocols/`, sourced from Cutefish compositor commit `1140e1204f21f9ba75d1221a5c87db1da2d8cf66` (2026-12-25).
+- The published package manifest for `cutefish-1.0-nightly-20261227-2226-amd64` records compositor revision `1140e12` and toolkit revision `6c8e76b`, matching the recovered protocol generation.
+- Exact Cutefish package versions are pinned in `iso/config/package-lists/cutefish-pinned.list.chroot`.
+- The live-build configuration includes the Cutefish desktop, display manager, original installer package, firmware, BIOS/UEFI bootloader packages, and Debian 13 package lists.
+- Missing Luno service-unit definitions and desktop launchers have been added. Their behavior still requires boot testing.
 
-## Concrete blockers
+## Build infrastructure now in the repository
 
-1. **No live-build or equivalent image configuration is tracked.** There is no `iso/`, `config/`, `auto/config`, package-list, hook, installer-preseed, bootloader-theme or image-build workflow in the imported source tree.
-2. **The inherited fast builder is environment-bound.** `scripts/wsl-fast-iso.sh` assumes pre-existing paths under `/mnt/d/cutefish-flow` and `/root/trixie-builder`, an initialized bootloader tree and an `isohdpfx.bin`. It synchronizes with `rsync --delete` and can modify a prepared chroot. It is not safe to run unchanged in CI or on a developer's workstation.
-3. **The native build script has missing inputs.** `scripts/build-all-binaries.sh` expects a top-level `protocols/` directory containing three Cutefish Wayland protocol XML files. Those files are not tracked in the imported tree. It also hardcodes the old WSL and chroot paths.
-4. **The Makefile is not the complete native build.** `src/Makefile` builds eight GTK/GIO programs. The inherited full build script compiles eleven binaries and also needs Wayland client, EGL/GLES and mpv development dependencies plus the missing protocol XML files.
-5. **The system overlay is not a complete root filesystem.** `system/` contains selected configuration, helper scripts and integration files; it does not define the full desktop package set, package repository revisions, dependency closure, installer, or boot image.
+- `iso/build.sh`: clean Debian 13 amd64 live-build process; stages the system overlay, compiles all eleven native utilities, creates Luno logo and static wallpaper assets, and builds a hybrid ISO.
+- `scripts/verify-iso.sh`: checks ISO format, BIOS/UEFI El Torito entries, and the live SquashFS filesystem.
+- `.github/workflows/iso.yml`: automatic build on relevant pushes and pull requests, plus manual dispatch; uploads ISO, checksum and package manifest as a GitHub Actions artifact.
+- The inherited WSL builder is not used.
 
-## Safety decision
+## Current validation status
 
-Do not run `scripts/wsl-fast-iso.sh` as-is. Do not add a CI job that merely invokes it. Do not publish a bootable ISO until the missing inputs and package provenance are resolved.
+- **Native source build:** PASS — all eleven native utilities compiled and linked in GitHub Actions run [52651887078](https://github.com/Tifebot/Luno-os/actions/runs/52651887078). This check ran on the hosted runner; the ISO build separately compiles them inside Debian 13.
+- **Debian 13 ISO build:** IN PROGRESS — workflow run [52653181131](https://github.com/Tifebot/Luno-os/actions/runs/52653181131). No ISO artifact has been confirmed yet.
+- **ISO boot and installer:** NOT TESTED.
+- **Physical laptop compatibility:** NOT TESTED.
 
-## Recovery plan
+## Known limitations and safety boundaries
 
-1. Recover the exact missing protocol XML files and identify their upstream revisions and licenses.
-2. Obtain the original ISO configuration and package manifests from the project maintainer or another verifiable source, if they exist. The public source tree alone does not provide them.
-3. Reconcile the configuration with the imported source commit; do not silently substitute a newer Gleam release.
-4. Rebuild the old environment-specific scripts as a clean, disposable Debian 13 build pipeline. Preserve the original runtime commands, paths, package identifiers and services.
-5. Add explicit installer, UEFI/BIOS boot, Secure Boot, firmware, package repository and signing decisions.
-6. Add CI build and artifact publication only after the configuration can build from a clean checkout.
-7. Test the ISO in disposable UEFI and BIOS virtual machines, then test installer, first boot, networking, updates and recovery. Physical laptop testing comes after those gates.
+- The source snapshot does not contain the original 4K live-video wallpaper files. The build stages Luno static wallpapers only; video wallpaper support must not be claimed as verified.
+- The original Gleam OTA URL and signing public key are excluded from the image. Luno OTA updates remain disabled until Luno has its own release-signing key and signed publishing workflow.
+- The initial image targets amd64 only.
+- The inherited installer implementation is retained through the pinned `cutefish-installer` package. Its behavior must be tested in a disposable VM before the ISO is offered for laptop installation.
+- The systemd units added during recovery are reconstructed from the existing scripts and references; their activation and runtime behavior are not yet proven.
 
-## Evidence boundaries
+## Remaining gates
 
-- Repository tree inspection establishes that the listed files are absent from the public source trees inspected; it does not prove that no private or offline build configuration exists.
-- The existence of a published Gleam ISO proves that an ISO was produced, not that the public source snapshot contains all inputs needed to reproduce it.
-- No Luno ISO build has been started or claimed by this audit.
+1. Complete the clean Debian 13 ISO build and resolve any package, hook or boot-image failures.
+2. Verify the uploaded ISO checksum and package manifest.
+3. Boot the image in disposable UEFI and legacy-BIOS virtual machines.
+4. Test the installer on disposable virtual disks, then first boot, networking, display manager, desktop services, Store, updater-disabled behavior and recovery.
+5. Review remaining user-visible branding and feature gaps.
+6. Only after those gates, consider physical laptop testing.
+
+A successful compile is not an ISO. A successful ISO build is not proof that the installer or hardware works.
