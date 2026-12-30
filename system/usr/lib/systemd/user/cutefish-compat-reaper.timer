@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically reclaim idle compatibility runtime memory
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=cutefish-compat-reaper.service
+
+[Install]
+WantedBy=timers.target
