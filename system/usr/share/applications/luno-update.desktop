@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Updater
+Comment=Check for Luno system updates
+Exec=/usr/bin/gleam-update
+Icon=system-software-update
+Terminal=false
+StartupNotify=true
+Categories=System;Settings;
