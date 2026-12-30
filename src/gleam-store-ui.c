@@ -1,5 +1,5 @@
 /*
- * gleam-store-ui.c — GleamOS 1.2.3 Native Wayland/XWayland GTK3 App Store
+ * gleam-store-ui.c — Luno OS 1.2.3 Native Wayland/XWayland GTK3 App Store
  * Fixes in 1.2.3:
  *   - 100% ASYNC Flathub search & Flatpak installed-app refresh via GSubprocess + GCancellable
  *     (ZERO UI freeze or OS crash when searching — fixes Discord teiaoginshry/SilentStranger/Zyh & Issue #17.6!)
@@ -43,7 +43,7 @@ typedef struct {
 
 static const StoreApp CATALOG[] = {
     /* Gaming & Roblox */
-    { "org.vinegarhq.Sober", "Sober (Roblox)", "Play Roblox natively on GleamOS with high FPS", "gaming", "GAMING", "applications-games", NULL, NULL, KIND_FLATPAK, true },
+    { "org.vinegarhq.Sober", "Sober (Roblox)", "Play Roblox natively on Luno OS with high FPS", "gaming", "GAMING", "applications-games", NULL, NULL, KIND_FLATPAK, true },
     { "com.valvesoftware.Steam", "Steam", "PC gaming store & Proton Windows games", "gaming", "GAMING", "applications-games", NULL, "steam", KIND_FLATPAK, true },
     { "com.usebottles.bottles", "Bottles", "Run Windows .EXE apps & games with Wine/Proton", "gaming", "WINDOWS", "applications-system", NULL, NULL, KIND_FLATPAK, true },
     { "com.heroicgameslauncher.hgl", "Heroic Games", "Epic Games, GOG & Amazon Games launcher", "gaming", "GAMING", "applications-games", NULL, NULL, KIND_FLATPAK, true },
@@ -462,7 +462,7 @@ static void rebuild_grid(StoreState *st, const char *query) {
         snprintf(hdr, sizeof(hdr), "Search Results for \"%s\"", query);
         gtk_label_set_text(GTK_LABEL(st->section_title), hdr);
     } else if (strcmp(st->active_tab, "discover") == 0) {
-        gtk_label_set_text(GTK_LABEL(st->section_title), "Discover — Top Picks for GleamOS");
+        gtk_label_set_text(GTK_LABEL(st->section_title), "Discover — Top Picks for Luno OS");
     } else if (strcmp(st->active_tab, "apps") == 0) {
         gtk_label_set_text(GTK_LABEL(st->section_title), "Essential Apps, Office & Media");
     } else if (strcmp(st->active_tab, "gaming") == 0) {
@@ -659,7 +659,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     st.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(st.window), "Gleam Store");
+    gtk_window_set_title(GTK_WINDOW(st.window), "Luno Store");
     gtk_window_set_default_size(GTK_WINDOW(st.window), 920, 640);
     g_signal_connect(st.window, "destroy", G_CALLBACK(on_destroy), &st);
 
@@ -687,7 +687,7 @@ int main(int argc, char **argv) {
     gtk_widget_set_size_request(side, 195, -1);
     gtk_style_context_add_class(gtk_widget_get_style_context(side), "sidebar");
 
-    GtkWidget *brand = gtk_label_new("Gleam Store");
+    GtkWidget *brand = gtk_label_new("Luno Store");
     gtk_style_context_add_class(gtk_widget_get_style_context(brand), "store-brand");
     gtk_label_set_xalign(GTK_LABEL(brand), 0.0);
     gtk_box_pack_start(GTK_BOX(side), brand, FALSE, FALSE, 0);
@@ -714,7 +714,7 @@ int main(int argc, char **argv) {
     GtkWidget *content = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_container_set_border_width(GTK_CONTAINER(content), 18);
 
-    st.section_title = gtk_label_new("Discover — Top Picks for GleamOS");
+    st.section_title = gtk_label_new("Discover — Top Picks for Luno OS");
     gtk_style_context_add_class(gtk_widget_get_style_context(st.section_title), "section-title");
     gtk_label_set_xalign(GTK_LABEL(st.section_title), 0.0);
     gtk_box_pack_start(GTK_BOX(content), st.section_title, FALSE, FALSE, 0);
@@ -725,7 +725,7 @@ int main(int argc, char **argv) {
     gtk_container_add(GTK_CONTAINER(scroll), st.grid_box);
     gtk_box_pack_start(GTK_BOX(content), scroll, TRUE, TRUE, 0);
 
-    st.status_label = gtk_label_new("Native Gleam Store  •  Async Flathub Search, Web Apps & Compat Layers");
+    st.status_label = gtk_label_new("Native Luno Store  •  Async Flathub Search, Web Apps & Compat Layers");
     gtk_style_context_add_class(gtk_widget_get_style_context(st.status_label), "muted-text");
     gtk_label_set_xalign(GTK_LABEL(st.status_label), 0.0);
     gtk_box_pack_start(GTK_BOX(content), st.status_label, FALSE, FALSE, 0);
