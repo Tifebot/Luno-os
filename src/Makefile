@@ -56,11 +56,11 @@ $(BUILD_DIR)/xdg-shell-client-protocol.c: $(XDG_SHELL_XML) | $(BUILD_DIR)
 gleamd: gleamd.c
 	$(CC) $(CFLAGS) -o $@ $< $(GIO_CFLAGS) $(GIO_LIBS)
 
-cf-spotlight-ui: cf-spotlight-ui.c $(BUILD_DIR)/cutefish-surface-blur-v1-client-protocol.c $(BUILD_DIR)/cutefish-window-hints-v1-client-protocol.c
-	$(CC) $(CFLAGS) -I$(BUILD_DIR) -o $@ $^ $(GTK_WAYLAND_CFLAGS) $(GTK_WAYLAND_LIBS) -lm
+cf-spotlight-ui: cf-spotlight-ui.c $(BUILD_DIR)/cutefish-surface-blur-v1-client-protocol.c $(BUILD_DIR)/cutefish-window-hints-v1-client-protocol.c $(BUILD_DIR)/cutefish-surface-blur-v1-client-protocol.h $(BUILD_DIR)/cutefish-window-hints-v1-client-protocol.h
+	$(CC) $(CFLAGS) -I$(BUILD_DIR) -o $@ $(filter %.c,$^) $(GTK_WAYLAND_CFLAGS) $(GTK_WAYLAND_LIBS) -lm
 
-gleam-wallpaper-daemon: gleam-wallpaper-daemon.c $(BUILD_DIR)/xdg-shell-client-protocol.c $(BUILD_DIR)/cutefish-shell-v1-client-protocol.c
-	$(CC) $(CFLAGS) -I$(BUILD_DIR) -o $@ $^ $(WALLPAPER_CFLAGS) $(WALLPAPER_LIBS)
+gleam-wallpaper-daemon: gleam-wallpaper-daemon.c $(BUILD_DIR)/xdg-shell-client-protocol.c $(BUILD_DIR)/cutefish-shell-v1-client-protocol.c $(BUILD_DIR)/xdg-shell-client-protocol.h $(BUILD_DIR)/cutefish-shell-v1-client-protocol.h
+	$(CC) $(CFLAGS) -I$(BUILD_DIR) -o $@ $(filter %.c,$^) $(WALLPAPER_CFLAGS) $(WALLPAPER_LIBS)
 
 gleam-wallpaper-ui: gleam-wallpaper-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS) -lm
