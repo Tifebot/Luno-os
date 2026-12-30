@@ -1,5 +1,5 @@
 /*
- * gleam-wallpaper-ui.c — GleamOS 1.2.3 Flagship 4K Static & Live Video Wallpaper Studio
+ * gleam-wallpaper-ui.c — Luno OS 1.2.3 Flagship 4K Static & Live Video Wallpaper Studio
  * Fixes in 1.2.3:
  *   - Fixes ABI UB on GtkSwitch::state-set (gboolean return FALSE instead of void!)
  *   - Adds "Pause on Battery" toggle (Issue #18.1 — paired with automatic fullscreen/occlusion pause!)
@@ -108,8 +108,8 @@ static void pretty_name_from_file(const char *fname, char *out, size_t sz) {
     if (dot) *dot = '\0';
     const char *s = tmp;
     if (strncmp(s, "gleam-", 6) == 0) s += 6;
-    if (strcmp(s, "light") == 0) { snprintf(out, sz, "Gleam Light"); return; }
-    if (strcmp(s, "dark") == 0) { snprintf(out, sz, "Gleam Dark"); return; }
+    if (strcmp(s, "light") == 0) { snprintf(out, sz, "Luno Light"); return; }
+    if (strcmp(s, "dark") == 0) { snprintf(out, sz, "Luno Dark"); return; }
     if (strcmp(s, "aurora") == 0) { snprintf(out, sz, "Aurora Fjord"); return; }
     if (strcmp(s, "aurora-village") == 0) { snprintf(out, sz, "Aurora Lofoten"); return; }
     if (strcmp(s, "patagonia-mirror") == 0) { snprintf(out, sz, "Patagonia Mirror"); return; }
@@ -184,14 +184,14 @@ static int cmp_strptr(const void *a, const void *b) {
 
 static void discover_presets(UIState *st) {
     st->num_presets = 0;
-    add_preset(st, "video-light",      "Gleam Light",       "4K LIVE",   WP_LIGHT_VIDEO,                       "/usr/share/gleam/gleam-light-thumb.png",        true);
-    add_preset(st, "video-dark",       "Gleam Dark",        "4K LIVE",   WP_DARK_VIDEO,                        "/usr/share/gleam/gleam-dark-thumb.png",         true);
+    add_preset(st, "video-light",      "Luno Light",       "4K LIVE",   WP_LIGHT_VIDEO,                       "/usr/share/gleam/gleam-light-thumb.png",        true);
+    add_preset(st, "video-dark",       "Luno Dark",        "4K LIVE",   WP_DARK_VIDEO,                        "/usr/share/gleam/gleam-dark-thumb.png",         true);
     add_preset(st, "static-aurora",    "Aurora Fjord",      "4K STATIC", WP_DIR "/gleam-aurora.jpg",           THUMB_DIR "/gleam-aurora.jpg",                   false);
     add_preset(st, "static-patagonia", "Patagonia Mirror",  "4K STATIC", WP_DIR "/gleam-patagonia-mirror.jpg", THUMB_DIR "/gleam-patagonia-mirror.jpg",         false);
     add_preset(st, "static-aurvil",    "Aurora Lofoten",    "4K STATIC", WP_DIR "/gleam-aurora-village.jpg",   THUMB_DIR "/gleam-aurora-village.jpg",           false);
     add_preset(st, "static-alpval",    "Alpine Valley",     "4K STATIC", WP_DIR "/gleam-alpine-valley.jpg",    THUMB_DIR "/gleam-alpine-valley.jpg",            false);
-    add_preset(st, "static-light",     "Gleam Light",       "4K STATIC", WP_LIGHT_STATIC,                      "/usr/share/gleam/gleam-light-thumb.png",        false);
-    add_preset(st, "static-dark",      "Gleam Dark",        "4K STATIC", WP_DARK_STATIC,                       "/usr/share/gleam/gleam-dark-thumb.png",         false);
+    add_preset(st, "static-light",     "Luno Light",       "FHD STATIC", WP_LIGHT_STATIC,                      "/usr/share/gleam/gleam-light-thumb.png",        false);
+    add_preset(st, "static-dark",      "Luno Dark",        "FHD STATIC", WP_DARK_STATIC,                       "/usr/share/gleam/gleam-dark-thumb.png",         false);
     add_preset(st, "static-dunes",     "Mojave Dunes",      "4K STATIC", WP_DIR "/gleam-desert-dunes.jpg",     THUMB_DIR "/gleam-desert-dunes.jpg",             false);
     add_preset(st, "static-autumn",    "Autumn Dolomites",  "4K STATIC", WP_DIR "/gleam-autumn-crags.jpg",     THUMB_DIR "/gleam-autumn-crags.jpg",             false);
     add_preset(st, "static-cove",      "Misty Coastal Cove","4K STATIC", WP_DIR "/gleam-coastal-cove.jpg",     THUMB_DIR "/gleam-coastal-cove.jpg",             false);
@@ -278,7 +278,7 @@ static void update_status(UIState *st) {
     } else {
         const char *base = strrchr(st->static_path, '/');
         base = base ? base + 1 : st->static_path;
-        snprintf(msg, sizeof(msg), "Static 4K: %.60s  •  0 MB Background", base[0] ? base : "gleam-light");
+        snprintf(msg, sizeof(msg), "Static FHD: %.60s  •  0 MB Background", base[0] ? base : "gleam-light");
     }
     gtk_label_set_text(GTK_LABEL(st->status_label), msg);
     refresh_card_selection(st);
@@ -679,7 +679,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     st.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(st.window), "Gleam Wallpaper Studio");
+    gtk_window_set_title(GTK_WINDOW(st.window), "Luno Wallpaper Studio");
     gtk_window_set_default_size(GTK_WINDOW(st.window), 760, 680);
     gtk_window_set_position(GTK_WINDOW(st.window), GTK_WIN_POS_CENTER);
 
@@ -695,7 +695,7 @@ int main(int argc, char **argv) {
 
     GtkWidget *hdr = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     GtkWidget *hdr_left = gtk_box_new(GTK_ORIENTATION_VERTICAL, 3);
-    GtkWidget *title = gtk_label_new("Gleam Wallpaper Studio");
+    GtkWidget *title = gtk_label_new("Luno Wallpaper Studio");
     gtk_style_context_add_class(gtk_widget_get_style_context(title), "title-lg");
     gtk_label_set_xalign(GTK_LABEL(title), 0.0);
     char sub_txt[128];
