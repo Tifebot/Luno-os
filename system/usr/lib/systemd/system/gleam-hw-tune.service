@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply safe Luno hardware and power defaults
+DefaultDependencies=no
+After=local-fs.target systemd-modules-load.service
+Before=cutefish-dm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/cutefish-compat/gleam-hw-tune.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
