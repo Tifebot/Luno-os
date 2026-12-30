@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Luno App Compatibility Handler
+Comment=Open supported application packages
+Exec=/usr/bin/cf-compat run %f
+Icon=luno
+Terminal=false
+StartupNotify=true
+NoDisplay=true
+MimeType=application/x-executable;application/x-msdownload;application/x-iso9660-image;application/x-rpm;application/vnd.appimage;
