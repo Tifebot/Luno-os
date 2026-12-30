@@ -67,10 +67,6 @@ for binary in \
 done
 make -C "$ROOT/src" clean
 
-# Three packages in the published desktop manifest are no longer indexed by
-# the upstream APT repository. Rebuild their exact source revisions locally.
-bash "$ROOT/scripts/build-cutefish-packages.sh"
-
 # Restore executable bits lost by text-file creation APIs and enforce sudoers mode.
 find "$INC/usr/bin" -type f -exec chmod 0755 {} +
 find "$INC/usr/libexec/cutefish-compat" -type f -exec chmod 0755 {} +
@@ -84,6 +80,10 @@ chmod 0755 "$ISO_DIR/config/includes.chroot/usr/lib/live/config/0086-cutefish-dm
 
 cd "$ISO_DIR"
 lb clean --purge || true
+
+# Rebuild the three package versions missing from the current upstream index.
+bash "$ROOT/scripts/build-cutefish-packages.sh"
+
 lb config \
     --mode debian \
     --distribution trixie \
