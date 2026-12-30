@@ -9,6 +9,20 @@ Exact package versions are pinned in
 `config/package-lists/cutefish-pinned.list.chroot` and were recovered from the
 published package manifest for `cutefish-1.0-nightly-20261227-2226-amd64`:
 
+Three package versions are no longer present in the live APT index, so the build
+recreates them from their exact upstream sources and stages the resulting .debs
+in `config/packages.chroot` (a local live-build APT repository):
+
+- `cutefish-toolkit`: source commit `6c8e76b97a6916f22db1ad47e849cb8795d8ec56`
+- `cutefish-terminal`: source commit `263de86ac4e396c95d19fc889e7a41155e3ce242`
+- `cutefish-video-player`: source commit `6d8b46a1bec13b392584b0db9b8c60d63993ed67`
+- Packaging definitions: `cutefishos/packaging` commit
+  `4cbd29415a72fbdfaabe0d8644bee122be845544`
+- Skia revision used by the toolkit: `9512aca3e71f1f5b9d8148e3936b43e7213d3c91`
+
+The build checks each resulting Debian package version against the lock file
+before it is offered to live-build.
+
 https://download.cutefish.org/iso/nightly/cutefish-1.0-nightly-20261227-2226-amd64.packages
 
 That manifest records compositor source revision `1140e12` and toolkit
