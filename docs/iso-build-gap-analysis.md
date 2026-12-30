@@ -10,7 +10,7 @@ The imported Gleam source tree did not contain its original `iso/config` directo
 
 - The three required Wayland protocol XML files are now in `protocols/`, sourced from Cutefish compositor commit `1140e1204f21f9ba75d1221a5c87db1da2d8cf66` (2026-12-25).
 - The published package manifest for `cutefish-1.0-nightly-20261227-2226-amd64` records compositor revision `1140e12` and toolkit revision `6c8e76b`, matching the recovered protocol generation.
-- Exact Cutefish package versions are pinned in `iso/config/package-lists/cutefish-pinned.list.chroot`.
+- Exact Cutefish package versions are pinned in `iso/config/package-lists/cutefish-pinned.list.chroot`. Three packages absent from the upstream APT index (toolkit, terminal and video player) are rebuilt from pinned source commits and staged as local `.deb` files in `iso/config/packages.chroot`; they are intentionally not requested as remote version pins.
 - The live-build configuration includes the Cutefish desktop, display manager, original installer package, firmware, BIOS/UEFI bootloader packages, and Debian 13 package lists.
 - Missing Luno service-unit definitions and desktop launchers have been added. Their behavior still requires boot testing.
 
@@ -24,7 +24,7 @@ The imported Gleam source tree did not contain its original `iso/config` directo
 ## Current validation status
 
 - **Native source build:** PASS — all eleven native utilities compiled and linked in GitHub Actions run [52651887078](https://github.com/Tifebot/Luno-os/actions/runs/52651887078). This check ran on the hosted runner; the ISO build separately compiles them inside Debian 13.
-- **Debian 13 ISO build:** IN PROGRESS — workflow run [52653181131](https://github.com/Tifebot/Luno-os/actions/runs/52653181131). No ISO artifact has been confirmed yet.
+- **Debian 13 ISO build:** NOT YET PASSED. Earlier run [52653493504](https://github.com/Tifebot/Luno-os/actions/runs/52653493504) failed because three locally rebuilt Cutefish packages were also requested as unavailable remote APT versions. The package list and workflow cancellation behavior have since been corrected; a fresh build is required to validate the fix.
 - **ISO boot and installer:** NOT TESTED.
 - **Physical laptop compatibility:** NOT TESTED.
 
