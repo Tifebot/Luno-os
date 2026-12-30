@@ -1,5 +1,5 @@
 /*
- * gleam-wallpaper-daemon.c — GleamOS 1.2.3 Multi-Monitor Live Video Wallpaper Engine
+ * gleam-wallpaper-daemon.c — Luno OS 1.2.3 Multi-Monitor Live Video Wallpaper Engine
  * Native Wayland + EGL + libmpv hardware-accelerated desktop wallpaper for cutefish-compositor.
  *
  * Major Fixes in 1.2.3:
@@ -369,7 +369,7 @@ static void create_desktop_surface_for_output(OutputSurface *os) {
     os->xdg_toplevel = xdg_surface_get_toplevel(os->xdg_surface);
     xdg_toplevel_add_listener(os->xdg_toplevel, &xdg_toplevel_listener, os);
     xdg_toplevel_set_app_id(os->xdg_toplevel, "gleam-wallpaper");
-    xdg_toplevel_set_title(os->xdg_toplevel, "GleamOS Live Wallpaper");
+    xdg_toplevel_set_title(os->xdg_toplevel, "Luno OS Live Wallpaper");
 
     os->cf_surface = cutefish_shell_v1_get_shell_surface(app->cf_shell, os->surface);
     cutefish_shell_surface_v1_add_listener(os->cf_surface, &cf_shell_surface_listener, os);
