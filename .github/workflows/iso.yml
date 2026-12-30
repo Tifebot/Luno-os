@@ -4,17 +4,20 @@ on:
   push:
     branches: [main]
     paths:
-      - "iso/**"
+      - "iso/build.sh"
+      - "iso/config/**"
       - "system/**"
       - "src/**"
       - "protocols/**"
       - "assets/**"
       - "scripts/verify-iso.sh"
+      - "scripts/build-cutefish-packages.sh"
       - ".github/workflows/iso.yml"
   pull_request:
     branches: [main]
     paths:
-      - "iso/**"
+      - "iso/build.sh"
+      - "iso/config/**"
       - "system/**"
       - "src/**"
       - "protocols/**"
@@ -69,7 +72,13 @@ jobs:
                 libgles-dev \
                 libmpv-dev \
                 librsvg2-bin \
-                xorriso
+                xorriso \
+                git \
+                curl \
+                minisign \
+                devscripts \
+                equivs \
+                fakeroot
               bash ./build.sh "$NAME"
               bash ../scripts/verify-iso.sh "$NAME.iso"
               sha256sum "$NAME.iso" | tee "$NAME.iso.sha256"
