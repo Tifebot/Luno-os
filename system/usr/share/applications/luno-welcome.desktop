@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Welcome
+Comment=Get started with Luno OS
+Exec=/usr/bin/gleam-welcome
+Icon=luno
+Terminal=false
+StartupNotify=true
+Categories=System;
