@@ -1,6 +1,4 @@
 # Desktop
-cutefish-desktop
-cutefish-computer-use
 xwayland
 xdg-user-dirs
 
@@ -130,7 +128,6 @@ chromium-sandbox
 fastfetch
 
 # Installer, with the boot loader programs it puts on the disk
-cutefish-installer
 efibootmgr
 os-prober
 shim-signed
