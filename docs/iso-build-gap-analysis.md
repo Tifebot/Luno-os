@@ -24,7 +24,7 @@ The imported Gleam source tree did not contain its original `iso/config` directo
 ## Current validation status
 
 - **Native source build:** PASS — all eleven native utilities compiled and linked in GitHub Actions run [52651887078](https://github.com/Tifebot/Luno-os/actions/runs/52651887078). This check ran on the hosted runner; the ISO build separately compiles them inside Debian 13.
-- **Debian 13 ISO build:** NOT YET PASSED. Earlier run [52653493504](https://github.com/Tifebot/Luno-os/actions/runs/52653493504) failed because three locally rebuilt Cutefish packages were also requested as unavailable remote APT versions. The package list and workflow cancellation behavior have since been corrected; a fresh build is required to validate the fix.
+- **Debian 13 ISO build:** NOT YET PASSED. Earlier run [52653493504](https://github.com/Tifebot/Luno-os/actions/runs/52653493504) failed because three locally rebuilt Cutefish packages were also requested as unavailable remote APT versions. The package list now omits those three remote version requests because their exact-version `.deb` files are built locally and staged before `lb build`. ISO workflow cancellation has been disabled for in-progress builds. Fresh validation is running in [workflow run 52654834818](https://github.com/Tifebot/Luno-os/actions/runs/52654834818).
 - **ISO boot and installer:** NOT TESTED.
 - **Physical laptop compatibility:** NOT TESTED.
 
