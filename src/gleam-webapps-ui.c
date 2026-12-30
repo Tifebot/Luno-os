@@ -1,5 +1,5 @@
 /*
- * gleam-webapps-ui.c — GleamOS 1.2.3 Native Web Apps Studio
+ * gleam-webapps-ui.c — Luno OS 1.2.3 Native Web Apps Studio
  * Security & Reliability Fixes in 1.2.3:
  *   - Eliminates OS command injection (SEC-3): launches .desktop files via GDesktopAppInfo (ZERO system()!)
  *   - Writes valid Freedesktop Desktop Entry Spec Exec= (double-quoted + %% escaped, NEVER single quotes!)
@@ -254,7 +254,7 @@ static void install_webapp(WebAppsUI *ui, const char *raw_name, const char *raw_
             "[Desktop Entry]\n"
             "Type=Application\n"
             "Name=%s\n"
-            "Comment=%s (Gleam Web App)\n"
+            "Comment=%s (Luno Web App)\n"
             "Exec=/usr/bin/gleam-webapp-launch %s %s\n"
             "Icon=applications-internet\n"
             "Terminal=false\n"
@@ -479,7 +479,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     ui.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(ui.window), "Gleam Web Apps");
+    gtk_window_set_title(GTK_WINDOW(ui.window), "Luno Web Apps");
     gtk_window_set_default_size(GTK_WINDOW(ui.window), 600, 620);
     gtk_window_set_position(GTK_WINDOW(ui.window), GTK_WIN_POS_CENTER);
     g_signal_connect(ui.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -492,7 +492,7 @@ int main(int argc, char **argv) {
     gtk_container_set_border_width(GTK_CONTAINER(root), 20);
     gtk_container_add(GTK_CONTAINER(ui.window), root);
 
-    GtkWidget *title = gtk_label_new("Gleam Web Apps");
+    GtkWidget *title = gtk_label_new("Luno Web Apps");
     gtk_style_context_add_class(gtk_widget_get_style_context(title), "title-lg");
     gtk_label_set_xalign(GTK_LABEL(title), 0.0);
     GtkWidget *sub = gtk_label_new("Turn any site into a standalone Dock & Spotlight app — 0 MB idle RAM, 0 telemetry");
