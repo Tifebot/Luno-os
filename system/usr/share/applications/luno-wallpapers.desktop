@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Wallpapers
+Comment=Choose desktop wallpapers
+Exec=/usr/bin/gleam-wallpaper
+Icon=preferences-desktop-wallpaper
+Terminal=false
+StartupNotify=true
+Categories=Settings;DesktopSettings;
