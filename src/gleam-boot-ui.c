@@ -1,7 +1,7 @@
 /*
- * gleam-boot-ui.c — GleamOS 1.2.3 Boot Order Manager & Windows App Sandbox
+ * gleam-boot-ui.c — Luno OS 1.2.3 Boot Order Manager & Windows App Sandbox
  * Pure-C GTK3 utility (0 MB idle RAM):
- *   - Choose default boot OS (GleamOS vs Windows) & GRUB menu timeout
+ *   - Choose default boot OS (Luno OS vs Windows) & GRUB menu timeout
  *   - 1-Click "Reboot into Windows Once" via async GSubprocess + real error feedback
  *   - Toggle Windows (.exe) App Folder Sandbox (fail-closed direct config read)
  */
@@ -136,7 +136,7 @@ static void load_boot_entries(BootUI *ui) {
     }
 
     if (ui->entry_count == 0) {
-        snprintf(ui->entries[0], sizeof(ui->entries[0]), "GleamOS");
+        snprintf(ui->entries[0], sizeof(ui->entries[0]), "Luno OS");
         ui->entry_count = 1;
     }
 }
@@ -360,7 +360,7 @@ static void on_reboot_windows(GtkButton *btn, gpointer user_data) {
     );
     gtk_message_dialog_format_secondary_text(
         GTK_MESSAGE_DIALOG(dlg),
-        "Your PC will boot into Windows once (great for kernel anti-cheat games) and automatically return to GleamOS on the next restart."
+        "Your PC will boot into Windows once (great for kernel anti-cheat games) and automatically return to Luno OS on the next restart."
     );
     int resp = gtk_dialog_run(GTK_DIALOG(dlg));
     gtk_widget_destroy(dlg);
@@ -453,7 +453,7 @@ int main(int argc, char **argv) {
     g_object_unref(css);
 
     ui.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(ui.window), "Gleam Boot & Sandbox");
+    gtk_window_set_title(GTK_WINDOW(ui.window), "Luno Boot & Sandbox");
     gtk_window_set_default_size(GTK_WINDOW(ui.window), 540, 440);
     gtk_window_set_resizable(GTK_WINDOW(ui.window), FALSE);
     g_signal_connect(ui.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -540,7 +540,7 @@ int main(int argc, char **argv) {
 
     ui.status_lbl = gtk_label_new(ui.has_windows
         ? "Dual-boot detected! Use 'Reboot into Windows Once' for kernel anti-cheat games."
-        : "Single-OS GleamOS installation detected (no Windows partition found).");
+        : "Single-OS Luno OS installation detected (no Windows partition found).");
     gtk_style_context_add_class(gtk_widget_get_style_context(ui.status_lbl), "muted");
     gtk_label_set_line_wrap(GTK_LABEL(ui.status_lbl), TRUE);
     gtk_label_set_xalign(GTK_LABEL(ui.status_lbl), 0.0);
