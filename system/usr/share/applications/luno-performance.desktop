@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luno Performance
+Comment=View system performance and health
+Exec=/usr/bin/gleam-bench
+Icon=utilities-system-monitor
+Terminal=false
+StartupNotify=true
+Categories=System;
